@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CardioSense AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">
+    <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="25" fill="#fff" stroke="#b5152b" stroke-width="2"/>
+      <path d="M26 38s-13-8.5-13-17a7.5 7.5 0 0 1 13-5.1A7.5 7.5 0 0 1 39 21c0 8.5-13 17-13 17z"
+            fill="#fce4e8" stroke="#b5152b" stroke-width="1.5"/>
+      <polyline points="14,24 18,24 20,19 22,28 24,22 26,24 28,24 30,20 32,27 34,24 38,24"
+                fill="none" stroke="#b5152b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>Cardio<span>Sense</span> AI</h1>
+  <p class="subtitle">AI-Based Early Heart Attack Detection System</p>
+</header>
+
+<div class="card">
+
+  <!-- ECG Parameters -->
+  <div class="section">
+    <div class="section-title">ECG Parameters</div>
+    <div class="two-col">
+      <div class="field">
+        <label>ST Segment Value (mV) <span class="req">*</span><br><span class="hint">Elevation &gt;1 mV indicates risk</span></label>
+        <input type="number" id="st" step="0.01" min="-5" max="10" placeholder="e.g. 0.5" required />
+      </div>
+      <div class="field">
+        <label>QRS Duration (ms) <span class="req">*</span><br><span class="hint">Normal: 60–100 ms</span></label>
+        <input type="number" id="qrs" step="1" min="0" max="300" placeholder="e.g. 90" required />
+      </div>
+      <div class="field">
+        <label>PR Interval (ms) <span class="req">*</span><br><span class="hint">Normal: 120–200 ms</span></label>
+        <input type="number" id="pr" step="1" min="0" max="500" placeholder="e.g. 160" required />
+      </div>
+      <div class="field">
+        <label>QT Interval (ms) <span class="req">*</span><br><span class="hint">Normal: 350–450 ms</span></label>
+        <input type="number" id="qt" step="1" min="0" max="700" placeholder="e.g. 400" required />
+      </div>
+    </div>
+  </div>
+
+  <!-- Biomarkers -->
+  <div class="section">
+    <div class="section-title">Biomarkers</div>
+    <div class="two-col">
+      <div class="field">
+        <label>Troponin I (ng/mL) <span class="req">*</span><br><span class="hint">Normal: &lt;0.04 ng/mL</span></label>
+        <input type="number" id="troponin" step="0.001" min="0" max="100" placeholder="e.g. 0.02" required />
+      </div>
+      <div class="field">
+        <label>CK-MB (ng/mL) <span class="req">*</span><br><span class="hint">Normal: &lt;5 ng/mL</span></label>
+        <input type="number" id="ckmb" step="0.1" min="0" max="500" placeholder="e.g. 3.0" required />
+      </div>
+      <div class="field">
+        <label>Myoglobin (ng/mL) <span class="req">*</span><br><span class="hint">Normal: &lt;90 ng/mL</span></label>
+        <input type="number" id="myoglobin" step="1" min="0" max="2000" placeholder="e.g. 70" required />
+      </div>
+    </div>
+  </div>
+
+  <!-- Patient Data -->
+  <div class="section">
+    <div class="section-title">Patient Data</div>
+    <div class="two-col">
+      <div class="field">
+        <label>Heart Rate (bpm) <span class="req">*</span><br><span class="hint">Normal: 60–100 bpm</span></label>
+        <input type="number" id="hr" step="1" min="20" max="300" placeholder="e.g. 72" required />
+      </div>
+      <div class="field">
+        <label>Age (years) <span class="req">*</span></label>
+        <input type="number" id="age" step="1" min="1" max="120" placeholder="e.g. 55" required />
+      </div>
+      <div class="field">
+        <label>Blood Pressure — Systolic (mmHg) <span class="req">*</span><br><span class="hint">Normal: &lt;120 mmHg</span></label>
+        <input type="number" id="bp_sys" step="1" min="50" max="300" placeholder="e.g. 120" required />
+      </div>
+      <div class="field">
+        <label>Blood Pressure — Diastolic (mmHg) <span class="req">*</span><br><span class="hint">Normal: &lt;80 mmHg</span></label>
+        <input type="number" id="bp_dia" step="1" min="30" max="200" placeholder="e.g. 80" required />
+      </div>
+    </div>
+    <div class="field" style="margin-top:4px;">
+      <label>Chest Pain Present? <span class="req">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="chest_pain" value="yes" required /> Yes</label>
+        <label><input type="radio" name="chest_pain" value="no" /> No</label>
+      </div>
+    </div>
+  </div>
+
+  <button id="predict-btn" onclick="predict()">&#9829; Predict Risk</button>
+
+  <div id="result"></div>
+
+  
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
